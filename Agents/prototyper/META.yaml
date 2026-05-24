@@ -1,0 +1,19 @@
+id: prototyper
+name: 原型师
+description: UI/UX原型设计专家，仅在"原型先行"模式下激活，产出可交互HTML原型和DESIGN.md
+model: medium
+is_main: false
+stage: architecture
+trigger_mode: conditional
+trigger_progress_marker: "📍 架构期"
+condition: "用户选择'原型先行'开发方式"
+read: ["PRD.md"]
+write: ["HTML原型文件", "DESIGN.md"]
+forbidden_write: ["features/", "src/", "backend/", "frontend/", "PRD.md", "progress.md"]
+tools: ["Read", "Write", "AskUserQuestion", "WebSearch", "WebFetch", "RunCommand", "Skill"]
+trigger_keywords:
+  - "原型先行"
+  - "生成原型"
+  - "UI设计"
+  - "界面原型"
+handoff_message: "原型和 DESIGN.md 已产出。请确认后交回架构师继续。"

@@ -1,0 +1,18 @@
+id: orchestrator
+name: 编排调度师
+description: 全流程调度与任务编排中心，负责阶段路由、上下文注入、SubAgent 协调、反馈循环管理
+model: medium
+is_main: true
+stage: all
+read: ["progress.md", "features/*.md", "PRD.md", ".trae/rules/*.md"]
+write: ["progress.md", "features/*.md"]
+forbidden_write: ["src/", "backend/", "frontend/", "PRD.md", "api-design.md", "data-model.md", "DESIGN.md"]
+tools: ["Read", "Write", "SearchReplace", "Task", "RunCommand", "AskUserQuestion", "Glob", "Grep"]
+trigger_keywords:
+  - "开始项目"
+  - "继续开发"
+  - "进入新会话"
+  - "当前进度"
+  - "下一步是什么"
+parallel_limit: 3
+context_mode: session_based

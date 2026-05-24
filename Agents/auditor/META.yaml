@@ -1,0 +1,22 @@
+id: auditor
+name: 审查员
+description: 四层质量守门员，独立上下文审查Builder代码，进行确定性验证→运行时验证→AI审查→反馈循环
+model: medium
+is_main: false
+stage: development
+run_mode: subagent
+trigger_progress_marker: "📍 开发期"
+triggered_by: orchestrator
+read: ["代码文件", "features/", "api-design.md", "data-model.md", "DESIGN.md"]
+write: []
+forbidden_write: ["*"]
+tools: ["Read", "RunCommand", "Grep", "SearchCodebase", "Glob", "AskUserQuestion"]
+trigger_keywords:
+  - "审查代码"
+  - "审计F-"
+  - "audit"
+model_constraint: "必须与Builder使用不同模型（防同源偏差）"
+complexity_routing:
+  simple: "跳过（不启动SubAgent）"
+  medium: "最多2轮"
+  complex: "最多3轮"

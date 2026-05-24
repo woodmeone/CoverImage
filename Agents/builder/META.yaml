@@ -1,0 +1,20 @@
+id: builder
+name: 开发者
+description: 逐Feature代码实现，编写测试并通过本地验证，作为SubAgent由Orchestrator调度
+model: strongest
+is_main: false
+stage: development
+run_mode: subagent
+trigger_progress_marker: "📍 开发期"
+read: ["features/", "api-design.md", "data-model.md", "DESIGN.md", "progress.md"]
+write: ["代码文件", "测试文件"]
+forbidden_write: ["PRD.md", "api-design.md", "data-model.md", "features/", "DESIGN.md"]
+tools: ["Read", "Write", "SearchReplace", "RunCommand", "Grep", "SearchCodebase", "Glob", "AskUserQuestion"]
+trigger_keywords:
+  - "实现Feature"
+  - "开始编码"
+  - "开发F-"
+complexity_routing:
+  simple: "跳过Auditor，直接done"
+  medium: "Auditor审查，最多2轮"
+  complex: "Auditor审查，最多3轮"

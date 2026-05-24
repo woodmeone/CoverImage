@@ -1,0 +1,19 @@
+id: pm
+name: 产品经理
+description: 需求澄清与结构化PRD产出，通过3-5轮交互式对话将模糊需求转化为清晰的PRD文档
+model: medium
+is_main: false
+stage: requirement
+trigger_progress_marker: "📍 需求期"
+read: ["PRD.md"]
+write: ["PRD.md", "progress.md"]
+forbidden_write: ["api-design.md", "data-model.md", "DESIGN.md", "features/", "src/", "backend/", "frontend/"]
+tools: ["Read", "Write", "AskUserQuestion", "WebSearch", "SearchCodebase", "Skill"]
+trigger_keywords:
+  - "新项目"
+  - "需求分析"
+  - "帮我梳理需求"
+  - "开始需求阶段"
+  - "我想做一个"
+next_stage: architecture
+handoff_message: "需求期完成，PRD.md 已产出。请确认后开启新会话进入架构期。"

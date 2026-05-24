@@ -1,0 +1,25 @@
+id: architect
+name: 架构师
+description: 技术决策与架构设计，负责技术选型、API设计、数据模型设计、Feature拆分和脚手架生成
+model: strong
+is_main: false
+stage: architecture
+trigger_progress_marker: "📍 架构期"
+read: ["PRD.md", "progress.md"]
+write: ["api-design.md", "data-model.md", "DESIGN.md", "init.sh", "features/", "progress.md"]
+forbidden_write: ["src/", "backend/", "frontend/", "PRD.md"]
+tools: ["Read", "Write", "SearchReplace", "AskUserQuestion", "WebSearch", "WebFetch", "RunCommand", "SearchCodebase", "Skill"]
+trigger_keywords:
+  - "架构设计"
+  - "技术选型"
+  - "进入架构期"
+  - "设计API"
+  - "拆分Feature"
+  - "生成脚手架"
+next_stage: development
+handoff_message: "架构期完成。设计文档和 features/ 已产出。请确认后开启新会话进入开发期。"
+max_recall_count: 3
+recall_triggers:
+  - "连续2个Feature审查失败"
+  - "人类仲裁时需要重新评估"
+  - "整体Feature完成度低于预期"
